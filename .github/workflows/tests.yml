@@ -1,0 +1,14 @@
+# Runs the tests on every push, so a change that breaks the physics is seen at once.
+# The desktop window (PySide6) is left out: a test machine on GitHub has no screen.
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q --ignore=tests/test_ui_smoke.py
